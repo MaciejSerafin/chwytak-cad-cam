@@ -16,12 +16,11 @@ Kraków, grudzień 2026
 | Ścieżka | Opis |
 |---|---|
 | `Sprawozdanie_CAD_CAM_Chwytak_Maciej_Serafin.pdf` | sprawozdanie (PDF) |
-| `cad/inventor/` | projekt Autodesk Inventor 2027 (złożenie `cad_kopia.iam`, projekt `cad_kopia.ipj`, rysunek `cad_kopia.idw`, części) |
-| `mes/Szczeka_raport_MES.html` | raport analizy naprężeń szczęki z Inventora |
-| `docs/img/` | zrzuty ekranu użyte w sprawozdaniu |
-
-
-Oprogramowanie: Autodesk Inventor Professional 2027 (modelowanie, wiązania, analiza kolizji, analiza naprężeń MES, dokumentacja 2D), Bambu Studio (przygotowanie do druku 3D), serwis cadxpert.pl (wycena zlecenia druku).
+| `Rysunek_zlozeniowy.pdf` | rysunek złożeniowy z BOM |
+| `cad_kopia.iam` + pliki `.ipt` | model Autodesk Inventor 2027 (złożenie główne `cad_kopia.iam`) |
+| `*.stl` | modele części do druku 3D |
+| `Szczeka.ipt Raport analizy naprężeń 18.12.2026.html` | raport MES szczęki z Inventora |
+| `chwytak-cad-cam/chwytak-cad-cam/docs/img/` | zrzuty ekranu użyte w sprawozdaniu |
 
 # 1. Opis zadania
 
@@ -29,7 +28,7 @@ Celem projektu jest zaprojektowanie chwytaka do podnoszenia figury szachowej, wy
 
 ## 1.1 Pionek
 
-<img src="docs/img/070d389a.jpg" width="420" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/070d389a.jpg" width="420" />
 
 *Rys. 1. Chwytana figura: hetman wydrukowany w PLA*
 
@@ -53,7 +52,7 @@ Wymagany skok szczęk: rozwarcie musi być większe od największej średnicy fi
 
 ## 1.2 Chwytak: wybór schematu kinematycznego
 
-<img src="docs/img/db79b2d6.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/db79b2d6.jpg" width="520" />
 
 *Rys. 2. Schemat kinematyczny nr 14: dwa zazębione koła zębate i równoległowody*
 
@@ -137,7 +136,7 @@ Do analizy MES przyjęto przypadek najgorszy: serwo zasilane 6 V z pełnym momen
 
 Model wykonano w Autodesk Inventor 2027 jako złożenie cad_kopia.iam. Części własne: Podstawa, Wahacz (4 wystąpienia), Szczęka (2 wystąpienia), Przekładnia walcowa 1 i 2. Elementy zakupowe: serwo MG996R i orczyk okrągły (zaimportowane z plików STEP) oraz elementy złączne z Content Center (normy ISO/DIN).
 
-<img src="docs/img/4bfc9560.jpg" width="600" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/4bfc9560.jpg" width="600" />
 
 *Rys. 3. Złożenie chwytaka, widok z góry: podstawa, serwo, koła zębate, wahacze, szczęki i figura*
 
@@ -145,11 +144,11 @@ Model wykonano w Autodesk Inventor 2027 jako złożenie cad_kopia.iam. Części 
 
 Koła zaprojektowano generatorem „Przekładnia walcowa” (Design Accelerator): moduł 1 mm, 44 zęby każde, przełożenie 1,0, kąt przyporu 20°, szerokość wieńca 5 mm, odległość osi 44 mm. Generator potwierdził poprawność projektu („Obliczenia wskazują na zgodność projektu”). Koło 1 jest napędzane przez serwo, koło 2 obraca się w przeciwną stronę. Oba koła leżą w jednej płaszczyźnie (wiązanie Zestawiające typu Wyrównane między czołami kół).
 
-<img src="docs/img/d76df0eb.jpg" width="600" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/d76df0eb.jpg" width="600" />
 
 *Rys. 4. Generator przekładni walcowej: m = 1 mm, z = 44/44, a = 44 mm, b = 5 mm*
 
-<img src="docs/img/e6e7c8ac.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/e6e7c8ac.jpg" width="520" />
 
 *Rys. 5. Koła zębate po wyrównaniu do wspólnej płaszczyzny*
 
@@ -157,31 +156,31 @@ Koła zaprojektowano generatorem „Przekładnia walcowa” (Design Accelerator)
 
 Wahacze to płaskie łączniki z dwoma otworami w rozstawie 30 mm (l₂). Górne wahacze są połączone z kołami sworzniami M2,5 dokręconymi nakrętkami ISO 4032. Na kole 2 zastosowano śrubę ISO 7045 M2,5x20, a na kole 1 śrubę z łbem stożkowym ISO 7046-1 M2,5x16 w gnieździe stożkowym 5,5 mm / 90°. Łeb stożkowy jest schowany w kole, więc nie koliduje z orczykiem serwa, a nakrętka jest po stronie wahacza.
 
-<img src="docs/img/389608e3.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/389608e3.jpg" width="520" />
 
 *Rys. 6. Wahacz: dwa otwory przegubowe w rozstawie 30 mm*
 
-<img src="docs/img/fd07310a.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/fd07310a.jpg" width="520" />
 
 *Rys. 7. Sworznie przechodzące przez koła i wahacze*
 
-<img src="docs/img/721da8f8.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/721da8f8.jpg" width="520" />
 
 *Rys. 8. Nakrętki ISO 4032 na sworzniach*
 
-<img src="docs/img/702cc99f.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/702cc99f.jpg" width="520" />
 
 *Rys. 9. Pierwotna kolizja nakrętki sworznia z orczykiem, która wymusiła zmianę na śrubę z łbem stożkowym*
 
-<img src="docs/img/17801581.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/17801581.jpg" width="520" />
 
 *Rys. 10. Gniazdo stożkowe 5,5 mm / 90° w kole 1*
 
-<img src="docs/img/cbad3600.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/cbad3600.jpg" width="520" />
 
 *Rys. 11. Koło 1 z orczykiem; śruba stożkowa schowana w gnieździe nie wystaje ponad czoło koła*
 
-<img src="docs/img/a27a69cf.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/a27a69cf.jpg" width="520" />
 
 *Rys. 12. Wyjście gwintu po stronie wahacza z nakrętką*
 
@@ -189,23 +188,23 @@ Wahacze to płaskie łączniki z dwoma otworami w rozstawie 30 mm (l₂). Górne
 
 Serwo MG996R jest przykręcone do podstawy czterema śrubami ISO 7045 M2,5x8 z podkładkami ISO 7089, wkręcanymi w mosiężne wkładki gwintowane wtopione w słupki podstawy (otwory Ø3,5 mm, głębokość 5 mm, wysokość słupka 18,1 mm). Koło 1 jest osadzone na okrągłym orczyku serwa (oś orczyka współosiowa z kołem, płaska tylna powierzchnia orczyka dosunięta do czoła koła) i przykręcone do niego czterema wkrętami M2x6 przez otwory Ø2,4 mm w kole. Wałek wielowypustowy serwa nie dotyka koła; moment przenosi wyłącznie orczyk.
 
-<img src="docs/img/cd383f4c.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/cd383f4c.jpg" width="560" />
 
 *Rys. 13. Słupki podstawy z otworami Ø3,5 mm na wkładki gwintowane*
 
-<img src="docs/img/94ebeb24.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/94ebeb24.jpg" width="520" />
 
 *Rys. 14. Śruby M2,5x8 z podkładkami na uszach serwa (stan końcowy)*
 
-<img src="docs/img/302289d7.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/302289d7.jpg" width="520" />
 
 *Rys. 15. Wałek serwa nie dotyka koła, napęd przez orczyk*
 
-<img src="docs/img/3528e08a.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/3528e08a.jpg" width="560" />
 
 *Rys. 16. Orczyk przykręcony do koła 1 czterema wkrętami M2x6*
 
-<img src="docs/img/b738fca6.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/b738fca6.jpg" width="520" />
 
 *Rys. 17. Odległość łbów wkrętów orczyka od obudowy serwa (1,5 mm przy łbie 1,6 mm)*
 
@@ -213,7 +212,7 @@ Uwaga konstrukcyjna: łby wkrętów orczyka (1,6 mm) są o 0,1 mm wyższe niż s
 
 ### Rysunek złożeniowy i BOM
 
-<img src="docs/img/4eb9672e.jpg" width="640" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/4eb9672e.jpg" width="640" />
 
 *Rys. 18. Rysunek złożeniowy chwytaka z numerami pozycji i listą części*
 
@@ -252,25 +251,25 @@ Podstawa jest elementem nieruchomym. Wiązania zastosowane w złożeniu:
 
 Aby sterowanie wiązaniem działało, trzeba było wyłączyć opcję „Adaptacyjny” na kole 1. Adaptacyjność powstała przy edycji części w kontekście złożenia (rzutowanie geometrii innych części) i blokowała rozwiązanie łańcucha kinematycznego („Nie znaleziono rozwiązania”).
 
-<img src="docs/img/7b0eefdd.jpg" width="640" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/7b0eefdd.jpg" width="640" />
 
 *Rys. 19. Drzewo wiązań złożenia z wiązaniem sterującym Kątowe:1*
 
 ### Kluczowe pozycje chwytaka
 
-<img src="docs/img/eb55b1db.jpg" width="620" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/eb55b1db.jpg" width="620" />
 
 *Rys. 20. Pozycja otwarta (Kątowe:1 = 30°): podejście do figury*
 
-<img src="docs/img/6aad1f95.jpg" width="620" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/6aad1f95.jpg" width="620" />
 
 *Rys. 21. Pozycja zamknięta (Kątowe:1 = 0°): chwyt figury pod kołnierzem*
 
-<img src="docs/img/ba6df1f9.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/ba6df1f9.jpg" width="560" />
 
 *Rys. 22. Pozycja otwarta, widok od strony serwa*
 
-<img src="docs/img/3b8ca3e5.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/3b8ca3e5.jpg" width="560" />
 
 *Rys. 23. Pozycja zamknięta, widok od strony serwa*
 
@@ -283,11 +282,11 @@ Analizę wpływu (kolizji) przeprowadzono na całym złożeniu z opcją dokładn
 - 4 wkręty samogwintujące M2 w otworach orczyka (ok. 3 mm³ każdy, gwint wcina się w tworzywo);
 - wałek wielowypustowy serwa w piaście orczyka (26,3 mm³, połączenie wciskowe).
 
-<img src="docs/img/b3cd74b5.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/b3cd74b5.jpg" width="560" />
 
 *Rys. 24. Pierwsza analiza kolizji: 22 przecięcia*
 
-<img src="docs/img/fbd794bb.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/fbd794bb.jpg" width="560" />
 
 *Rys. 25. Końcowa analiza kolizji: 16 przecięć, wyłącznie zamierzone*
 
@@ -297,7 +296,7 @@ Analizę wpływu (kolizji) przeprowadzono na całym złożeniu z opcją dokładn
 
 Za część krytyczną uznano szczękę. Przenosi ona bezpośrednio siłę chwytu na długim, wysuniętym ramieniu, a jest mocowana tylko w dwóch otworach przegubowych, więc pracuje jak wspornik zginany. Koła i wahacze są krótsze i obciążone głównie na ścinanie i docisk, co sprawdzono analitycznie w pkt 2.1.
 
-<img src="docs/img/5bffb36e.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/5bffb36e.jpg" width="520" />
 
 *Rys. 26. Szczęka w złożeniu: czoło ramienia styka się z figurą*
 
@@ -311,15 +310,15 @@ Za część krytyczną uznano szczękę. Przenosi ona bezpośrednio siłę chwyt
 | Siatka          | średni rozmiar 0,1, minimalny 0,2, gradacja 1,5, elementy zakrzywione                                  |
 | Objętość części | 5558,63 mm³                                                                                            |
 
-<img src="docs/img/ecab718e.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/ecab718e.jpg" width="520" />
 
 *Rys. 27. Wybór materiału ABS*
 
-<img src="docs/img/7c3fe656.jpg" width="520" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/7c3fe656.jpg" width="520" />
 
 *Rys. 28. Utwierdzenia na otworach przegubowych*
 
-<img src="docs/img/eb4c44c1.jpg" width="480" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/eb4c44c1.jpg" width="480" />
 
 *Rys. 29. Siła 40 N przyłożona do czoła szczęki*
 
@@ -332,15 +331,15 @@ Za część krytyczną uznano szczękę. Przenosi ona bezpośrednio siłę chwyt
 | Współczynnik bezpieczeństwa (min)       | 4,88                  |
 | Reakcja w utwierdzeniu                  | 40 N, moment 0,66 N·m |
 
-<img src="docs/img/4d178d69.jpg" width="620" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/4d178d69.jpg" width="620" />
 
 *Rys. 30. Naprężenia zredukowane von Misesa: max 4,10 MPa*
 
-<img src="docs/img/f5bf2c54.jpg" width="620" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/f5bf2c54.jpg" width="620" />
 
 *Rys. 31. Przemieszczenia: max 0,068 mm*
 
-<img src="docs/img/39bb9626.jpg" width="620" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/39bb9626.jpg" width="620" />
 
 *Rys. 32. Współczynnik bezpieczeństwa: min 4,88*
 
@@ -354,11 +353,11 @@ Wnioski z MES: nawet przy najgorszym przypadku (pełny moment serwa przy 6 V) sz
 
 Wszystkie części własne (Podstawa, 4 × Wahacz, 2 × Szczęka, 2 koła zębate) wyeksportowano z plików .ipt do formatu STL. Części ułożono na stole płaską największą powierzchnią w dół (polecenie „Połóż na ścianie”), dzięki czemu nie wymagają podpór. Podstawę obrócono słupkami do góry. Wszystkie części zmieszczono na jednym stole (Auto-ułożenie).
 
-<img src="docs/img/13506747.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/13506747.jpg" width="560" />
 
 *Rys. 33. Bambu Studio: części przed ułożeniem (podstawa odwrócona)*
 
-<img src="docs/img/0dc3ae3f.jpg" width="600" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/0dc3ae3f.jpg" width="600" />
 
 *Rys. 34. Bambu Studio: wynik cięcia, wszystkie części na jednym stole*
 
@@ -387,7 +386,7 @@ Filament PLA Rosa3D: 49,90 zł za szpulę 300 g, czyli 0,166 zł/g. Wydruk z zap
 
 ## 4.2 Wycena zlecenia wydruku (cadxpert)
 
-<img src="docs/img/21199735.jpg" width="640" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/21199735.jpg" width="640" />
 
 *Rys. 35. Wycena zlecenia druku w serwisie cadxpert.pl*
 
@@ -414,7 +413,7 @@ Nie dotyczy. Wszystkie części własne są wykonywane metodą druku 3D (FDM), w
 
 Rysunek złożeniowy (cad_kopia.idw) zawiera widok z przodu, dwa widoki boczne, dwa widoki izometryczne, listę części (BOM) oraz numery pozycji 1–16 (rys. 18). Kolumnę OPIS usunięto z listy części, żeby tabela zmieściła się w polu rysunku.
 
-<img src="docs/img/7015f4a8.jpg" width="600" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/7015f4a8.jpg" width="600" />
 
 *Rys. 36. Lista części na rysunku złożeniowym*
 
@@ -451,11 +450,11 @@ Ceny elementów zakupowych pochodzą ze wspólnego kosztorysu grupy (arkusz „K
 | Śruba M2,5x16 DIN 965 / ISO 7046-1 | 53,59                      | 100                   | 1         | 0,54                     |
 | **Suma**                           | **141,39**                 |                       |           | **35,29**                |
 
-<img src="docs/img/6fcd4f7f.jpg" width="640" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/6fcd4f7f.jpg" width="640" />
 
 *Rys. 37. Pozycje kosztorysu (wiersze 17–26)*
 
-<img src="docs/img/8f3b7e84.jpg" width="560" />
+<img src="chwytak-cad-cam/chwytak-cad-cam/docs/img/8f3b7e84.jpg" width="560" />
 
 *Rys. 38. Podsumowanie kosztorysu grupy*
 
